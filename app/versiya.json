@@ -1,5 +1,5 @@
 {
-  "versiya": "1.15.0",
+  "versiya": "1.16.0",
   "fayllar": [
     "app.css",
     "app.html",
@@ -14,6 +14,7 @@
     "menfeet.js",
     "torpaq.js",
     "emlak.js",
-    "ui.js"
+    "ui.js",
+    "icaze.js"
   ]
 }
