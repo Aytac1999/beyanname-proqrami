@@ -115,8 +115,8 @@ function omvGuzestSehife(data) {
 }
 
 // ÖMV Əlavə 1 (rezidentlərə ödənişlər) və Əlavə 2 (qeyri-rezident hüquqi / fiziki şəxslər): hər ödəniş ayrıca sətir
-const OMV_STATUS = { LEGAL: "Hüquqi şəxs", PHYSICAL: "Fiziki şəxs" };
-const OMV_EMLAK = { REAL_ESTATE: "Daşınmaz", MOVABLE: "Daşınar" };
+const OMV_STATUS = { LEGAL: "Hüquqi şəxs", PHYSICAL: "Fiziki şəxs", CITIZEN: "Fiziki şəxs" };
+const OMV_EMLAK = { REAL_ESTATE: "Daşınmaz", MOVABLE: "Daşınar", NOT_SELECTED: "" };
 function omvSiyahiSehifeleri(data) {
   const bas = (a) => a.map((v) => ({ v, s: S.BASLIQ }));
   const sehifeler = [];
