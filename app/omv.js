@@ -113,3 +113,27 @@ function omvGuzestSehife(data) {
   }
   return { ad: "Güzəştli ölkələrə ödənişlər", rows: [bas(sut), ...rows], eni: [10, 18, 20, 18, 14, 12, 10, 36, 22, 24, 16, 40, 16, 16, 12, 14], dondur: true, suzgec: sut.length };
 }
+
+// ÖMV Əlavə 1 (rezidentlərə ödənişlər) və Əlavə 2 (qeyri-rezident hüquqi / fiziki şəxslər): hər ödəniş ayrıca sətir
+const OMV_STATUS = { LEGAL: "Hüquqi şəxs", PHYSICAL: "Fiziki şəxs" };
+const OMV_EMLAK = { REAL_ESTATE: "Daşınmaz", MOVABLE: "Daşınar" };
+function omvSiyahiSehifeleri(data) {
+  const bas = (a) => a.map((v) => ({ v, s: S.BASLIQ }));
+  const sehifeler = [];
+  const a1 = [];
+  for (const d of data) for (const x of [...((d.omvX || {}).a1 || [])].sort((p, q) => (p.rowOrder || 0) - (q.rowOrder || 0)))
+    a1.push([..._m(d), _t((OMV_AD[x.indicator] || [x.indicator])[0]), _t(OMV_STATUS[x.legalStatus] || x.legalStatus || ""), _t(x.name || ""), _t(x.birthDate || ""), _t(x.tin || ""), _t(x.pin || ""),
+      _p(_r2(x.incomeAmount)), _p(_r2(x.taxAmount)), _t(x.paymentPeriod || ""), _t(x.paymentDate || ""), _t(OMV_EMLAK[x.propertyType] || x.propertyType || "")]);
+  const s1 = [..._META_BAS, "Sətrin kodu", "Hüquqi status", "Adı", "Doğum tarixi", "VÖEN", "FİN", "Gəlir məbləği, manatla", "Vergi məbləği, manatla", "Ödənişin aid olduğu dövr", "Ödəniş tarixi", "İcarə olunan əmlakın növü"];
+  if (a1.length) sehifeler.push({ ad: "Əlavə 1 - rezidentlər", rows: [bas(s1), ...a1], eni: [10, 18, 20, 18, 14, 12, 12, 14, 40, 14, 14, 14, 16, 16, 12, 14, 14], dondur: true, suzgec: s1.length });
+  // qeyri-rezident: sahə adları yoxlanılmayıb, bütün sahələr olduğu kimi yazılır
+  for (const [acar, ad] of [["nrl", "Əlavə 2 - qeyri-rezident hüq."], ["nrf", "Əlavə 2 - qeyri-rezident fiz."]]) {
+    const sira = data.flatMap((d) => ((d.omvX || {})[acar] || []).map((x) => [d, x]));
+    if (!sira.length) continue;
+    const acarlar = [...new Set(sira.flatMap(([, x]) => Object.keys(x)))].filter((k) => !["id", "rowOrder"].includes(k));
+    const sut = [..._META_BAS, ...acarlar];
+    sehifeler.push({ ad, rows: [bas(sut), ...sira.map(([d, x]) => [..._m(d), ...acarlar.map((k) => typeof x[k] === "number" ? _p(x[k]) : _t(x[k] == null ? "" : typeof x[k] === "object" ? JSON.stringify(x[k]) : x[k]))])],
+      eni: [10, 18, 20, 18, 14, 12, ...acarlar.map(() => 22)], dondur: true, suzgec: sut.length });
+  }
+  return sehifeler;
+}

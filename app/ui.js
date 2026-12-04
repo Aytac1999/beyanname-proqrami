@@ -91,7 +91,7 @@ $("basla").onclick = async () => {
     }));
     const hazir = data.filter(Boolean);
     if (!hazir.length) { bitir(dayandi ? "Dayandırıldı." : "Heç bir bəyannamə oxunmadı."); return; }
-    const bayt = await xlsxYarat(tip === "emlak" ? emlakSehifeler(hazir) : tip === "torpaq" ? torpaqSehifeler(hazir) : tip === "menfeet" ? menfeetSehifeler(hazir) : tip === "meden" ? [medenSehife(hazir)] : tip === "a2" ? a2Sehifeler(hazir) : tip === "vahid" ? [vahidSehife(hazir)] : omv ? [omvSehife(hazir), ...(hazir.some((d) => (d.omvG || []).length) ? [omvGuzestSehife(hazir)] : [])] : secilenSehifeler(hazir, secim));
+    const bayt = await xlsxYarat(tip === "emlak" ? emlakSehifeler(hazir) : tip === "torpaq" ? torpaqSehifeler(hazir) : tip === "menfeet" ? menfeetSehifeler(hazir) : tip === "meden" ? [medenSehife(hazir)] : tip === "a2" ? a2Sehifeler(hazir) : tip === "vahid" ? [vahidSehife(hazir)] : omv ? [omvSehife(hazir), ...(hazir.some((d) => (d.omvG || []).length) ? [omvGuzestSehife(hazir)] : []), ...omvSiyahiSehifeleri(hazir)] : secilenSehifeler(hazir, secim));
     const ad = `${tip === "emlak" ? "emlak" : tip === "torpaq" ? "torpaq" : tip === "menfeet" ? "menfeet" : tip === "meden" ? "meden" : tip === "a2" ? "edv_elave2" : tip === "vahid" ? "vahid" : omv ? "omv" : "edv"}_beyannameleri_${(tip === "menfeet" || tip === "torpaq" || tip === "emlak") ? dan.split("-")[0] + "_" + ya.split("-")[0] : dan.replace("-", "") + "_" + ya.replace("-", "")}.xlsx`;
     await KOPRU("yukle", { bytes: bayt, mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ad });
     log(`Hazırdır (${hazir.length} bəyannamə): ${ad} (Yükləmələr qovluğuna düşür)`);

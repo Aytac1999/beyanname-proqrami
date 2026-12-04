@@ -89,12 +89,17 @@ async function bayannameYukle(getJson, b, secim) {
     secim.a2 ? cedvel(getJson, "VAT_APPENDIX_2_AGRO_PRODUCTS_RETAIL", b.no).catch(() => []) : [],
     secim.omvG ? cedvel(getJson, "WITHHOLDING_APPENDIX_2_PREFERENTIAL_TAX", b.no).catch(() => []) : [],
   ]);
+  let omvX = null;
+  if (secim.omvG) {
+    const [a1, nrl, nrf] = await Promise.all(["WITHHOLDING_APPENDIX_1_TAX_CALCULATION", "WITHHOLDING_APPENDIX_2_NON_RESIDENT_LEGAL", "WITHHOLDING_APPENDIX_2_NON_RESIDENT_PHYSICAL"].map((k) => cedvel(getJson, k, b.no).catch(() => [])));
+    omvX = { a1, nrl, nrf };
+  }
   let torpaq = null;
   if (secim.torpaq) {
     const [ozel, kend] = await Promise.all(["LAND_SPECIAL_PURPOSE", "LAND_AGRICULTURAL_PURPOSE"].map((k) => cedvel(getJson, k, b.no).catch(() => [])));
     torpaq = { ozel, kend };
   }
-  return { ...b, base, ygb, qaime, a2, omvG, torpaq };
+  return { ...b, base, ygb, qaime, a2, omvG, omvX, torpaq };
 }
 
 // ------------------------------------------------------------------ Excel vərəqləri
