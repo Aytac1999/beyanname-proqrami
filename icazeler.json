@@ -1,6 +1,8 @@
 {
   "hamisina_ac": false,
-  "admin": [],
+  "admin": [
+    "79de601f8c5f3b3e8bf25884be96d407b8d731acf28cc0b67201d00b675cfee2"
+  ],
   "istifadeciler": {
     "65a167472d8ed49ab81c970b647bb9cd38a3c2e24286576901020f170f47ac45": {
       "ad": "Aytac",
@@ -11,6 +13,9 @@
     },
     "40e982676ca3c32858d86dfae8ecd3ff9303fd3cac47a8de2626e9dc2ea90bc4": {
       "bitir": "2027-03-07"
+    },
+    "79de601f8c5f3b3e8bf25884be96d407b8d731acf28cc0b67201d00b675cfee2": {
+      "bitir": null
     }
   }
 }
