@@ -222,7 +222,7 @@ function yigcamSehife(data) {
     "Dövriyyə 301.2 (kənd təsərrüfatı məhsullarının satışı üzrə ƏDV-yə cəlb olunan ticarət əlavəsi): daxil olmuş məbləğ", "Dövriyyə 301.2 (kənd təsərrüfatı məhsullarının satışı üzrə ticarət əlavəsi): ƏDV",
     "Dövriyyə 301-2 (digər şəxslərdən alınan və ya idxal olunan kənd təsərrüfatı məhsullarının satışı): təqdim edilmiş dəyər",
     "Əlavə 2 (Hissə 2): dövrün əvvəlinə satılmamış mal", "Əlavə 2 (Hissə 2): dövr ərzində alınmış mal", "Əlavə 2 (Hissə 2): satılmış mal (satış qiyməti ilə)", "Əlavə 2 (Hissə 2): dövrün sonuna qalıq", "Əlavə 2 (Hissə 2): ticarət əlavəsi", "Əlavə 2 (Hissə 2): ticarət əlavəsinin ƏDV-si",
-    "Əməliyyatlar CƏMİ (305): ƏDV",
+    "Əməliyyatlar CƏMİ (305): təqdim edilmiş mal, iş və xidmətlərin dəyəri", "Əməliyyatlar CƏMİ (305): daxil olmuş məbləğ", "Əməliyyatlar CƏMİ (305): ƏDV",
     "Debitor borc (307): dövrün əvvəlinə", "Debitor borc (307): yaranan", "Debitor borc (307): silinən", "Debitor borc (307): dövrün sonuna",
     "319.1: dövriyyə", "319.1: ödənilmiş məbləğ", "319.1: ƏDV",
     "Büdcəyə ödənilməli", "Büdcədən qaytarılır"];
@@ -239,7 +239,7 @@ function yigcamSehife(data) {
       ...a5Goster.flatMap((k) => _deyer45(a5Hamisi, d, k, false)),
       _p(_r2(h.cost)), _p(_r2(h.amount)), _p(_r2(h.vat)),
       _p(_r2(h12.amount)), _p(_r2(h12.vat)), _p(_r2(h12b.cost)),
-      _p(_r2(ag.startRemains)), _p(_r2(ag.purchased)), _p(_r2(ag.sold)), _p(_r2(ag.resultRemains)), _p(_r2(ag.tradeSupplementCost)), _p(_r2(ag.tradeSupplementVat)), _p(_r2(h5.vat)),
+      _p(_r2(ag.startRemains)), _p(_r2(ag.purchased)), _p(_r2(ag.sold)), _p(_r2(ag.resultRemains)), _p(_r2(ag.tradeSupplementCost)), _p(_r2(ag.tradeSupplementVat)), _p(_r2(h5.cost)), _p(_r2(h5.amount)), _p(_r2(h5.vat)),
       _p(_r2(db.previousDebt)), _p(_r2(db.incurredDebt)), _p(_r2(db.removedDebt)), _p(_r2(db.lastDebt)),
       _p(_r2(k.cost || k.turnover)), _p(_r2(k.paidAmount)), _p(_r2(k.vat != null ? k.vat : k.paidVat)),
       _p(_r2(an.mustBePaid)), _p(_r2(an.mustBeReturned))];
